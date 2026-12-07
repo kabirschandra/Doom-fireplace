@@ -6,7 +6,7 @@
 #include <unistd.h>
 
 #define WIDTH 100
-#define HEIGHT 100
+#define HEIGHT 200
 #define SCALE 4
 uint32_t frameBuffer[WIDTH * HEIGHT];
 const double targetFrameRate = 1.0f/60.0f; //Desired framerate - 60 fps
@@ -120,7 +120,8 @@ void update_fire(void) {
             } else {
 
                 //printf("Moved [%zu, %zu] to [%lld, %lld]\n", x, y, newX, newY);
-                *packetNew = *packet - heatLossDelta;
+                int newHeat = (*packet - heatLossDelta);
+                *packetNew = newHeat;
             }
 
         }
